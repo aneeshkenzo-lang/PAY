@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay | Aneesh Leads</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Arial,sans-serif;color:#0a0a0a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(#fafaf8,#d9d9d5)}
+.card{width:100%;max-width:420px;background:#fffffff0;border-radius:24px;box-shadow:0 20px 50px #0002;padding:28px 24px;text-align:center}
+.brand{font-weight:800;letter-spacing:1px;font-size:15px}
+.tabs{display:flex;gap:6px;background:#0000000d;border-radius:999px;padding:4px;margin:20px 0 18px}
+.tabs button{flex:1;border:0;background:none;padding:10px 6px;border-radius:999px;font:600 13px Arial;color:#55554f}
+.tabs button.on{background:#0a0a0a;color:#fff}
+.lbl{font-size:11px;letter-spacing:.18em;color:#55554f;font-weight:600}
+.amt{font-weight:800;font-size:56px;margin:6px 0 4px}
+.sub{font-size:14px;color:#55554f}
+.pay{display:block;margin:20px 0 10px;background:#0a0a0a;color:#fff;text-decoration:none;font:600 17px Arial;padding:16px;border-radius:999px}
+.upi{margin-top:14px;font-size:14px}
+.note{margin-top:18px;font-size:12px;color:#55554f;line-height:1.5}
+</style></head><body>
+<main class="card">
+<div class="brand">ANEESH LEADS</div>
+<div class="tabs"><button id="t1" class="on" onclick="sel(1)">Advance (50%)</button><button id="t2" onclick="sel(2)">Final balance</button></div>
+<div class="lbl">PAY NOW</div>
+<div class="amt" id="a">&#8377;3,000</div>
+<div class="sub" id="s">Advance to start your website</div>
+<a class="pay" id="p" href="upi://pay?pa=aneeshkenzo@okaxis&pn=Aneesh%20Leads&am=3000&cu=INR&tn=Website%20advance">Pay with UPI</a>
+<div class="upi">UPI ID: <b>aneeshkenzo@okaxis</b></div>
+<p class="note">Open this page on your phone. It opens GPay, PhonePe, Paytm or any UPI app. After paying, please send the screenshot on WhatsApp 7200942207.</p>
+</main>
+<script>
+function sel(n){var a=n==1;
+document.getElementById('t1').className=a?'on':'';
+document.getElementById('t2').className=a?'':'on';
+document.getElementById('a').innerHTML=a?'&#8377;3,000':'&#8377;2,999';
+document.getElementById('s').textContent=a?'Advance to start your website':'Balance before your website goes live';
+document.getElementById('p').href='upi://pay?pa=aneeshkenzo@okaxis&pn=Aneesh%20Leads&am='+(a?3000:2999)+'&cu=INR&tn='+(a?'Website%20advance':'Website%20balance');}
+if(location.hash=='#balance')sel(2);
+</script></body></html>
